@@ -5,40 +5,78 @@ body {
   font-family: "Verdana", Geneva, sans-serif;
   font-size: 1rem;
   background: linear-gradient(
-  45deg,
-  hsl(210, 100%, 98%), /* almost white, blueish tint */
-  hsl(210, 80%, 92%),  /* pale blue */
-  hsl(210, 50%, 85%)   /* light blue-gray */
-);
-
+    45deg,
+    hsl(210, 100%, 98%), /* almost white, blueish tint */
+    hsl(210, 80%, 92%),  /* pale blue */
+    hsl(210, 50%, 85%)   /* light blue-gray */
+  );
   color: #222;
   margin: 0;
   padding: 0;
 }
 
+/* ===========================
+   Header Layout (Flexbox)
+   =========================== */
+header {
+  display: flex; /* enable flexbox */
+  justify-content: space-between; /* left/center/right spacing */
+  align-items: center; /* vertical alignment */
+  flex-wrap: wrap; /* wrap elements on small screens */
+  padding: 1rem;
+  text-align: center;
+}
+
+/* Profile picture top-left */
+header img {
+  border-radius: 50%; /* perfectly rounded image */
+  max-width: 150px;
+  height: auto;
+  align-self: flex-start;
+}
+
+/* Name centered in header */
+header h1 {
+  flex: 1; /* pushes h1 to center between img and contact info */
+  text-align: center; /* centers text within its flex space */
+  margin: 0;
+}
+
+
+/* Contact info bottom-right */
+header p {
+  margin: 0;
+  text-align: right;
+  align-self: flex-end;
+}
+
+/* Navigation below header */
+header nav {
+  width: 100%;
+  margin-top: 1rem;
+}
+header nav ul {
+  display: flex;
+  justify-content: center;
+  gap: 1rem;
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
 
 /* ===========================
    Typography
    =========================== */
 h1, h2, h3 {
-  text-align: center; /* center headings for emphasis */
-  text-transform: uppercase; /* make headings stand out */
+  text-transform: uppercase;
   font-weight: bold;
   margin-top: 0.5rem;
-  text-shadow: 1px 1px 2px rgba(0, 0, 0, 0.2); /* add depth */
+  text-shadow: 1px 1px 2px rgba(0, 0, 0, 0.2);
 }
 
-h1 {
-  font-size: 2rem; /* largest heading */
-}
-
-h2 {
-  font-size: 1.5rem;
-}
-
-h3 {
-  font-size: 1.2rem;
-}
+h1 { font-size: 2rem; }
+h2 { font-size: 1.5rem; text-align: center; }
+h3 { font-size: 1.2rem; }
 
 p {
   font-size: 1rem;
@@ -49,29 +87,60 @@ p {
    Links
    =========================== */
 a {
-  color: hsl(220, 80%, 40%);  /* distinguishable link color */
-  text-decoration: none; /* remove default underline */
+  color: hsl(220, 80%, 40%);
+  text-decoration: none;
+}
+a:hover {
+  color: hsl(220, 90%, 30%);
+  text-decoration: underline;
 }
 
-a:hover {
-  color: hsl(220, 90%, 30%); /* darker on hover */
-  text-decoration: underline; /* add hover feedback */
+/* ===========================
+   Form Layout (Flexbox)
+   =========================== */
+form {
+  display: flex;
+  flex-direction: column; /* stack form elements */
+  gap: 0.75rem; /* even spacing */
+  max-width: 500px;
+  margin: 0 auto;
+  background: rgba(255, 255, 255, 0.7); /* semi-transparent */
+  padding: 1rem;
+  border-radius: 10px;
+}
+
+input, select, textarea {
+  width: 100%;
+  padding: 0.5rem;
+  border: 1px solid #aaa;
+  border-radius: 5px;
+  font-family: inherit;
+  font-size: 1rem;
+}
+
+fieldset {
+  border: 1px solid #ccc;
+  border-radius: 5px;
+  padding: 0.5rem;
+}
+legend {
+  font-weight: bold;
 }
 
 /* ===========================
    Buttons
    =========================== */
 button {
-  background-color: #0077b6; /* matches link color for consistency */
+  background-color: #0077b6;
   color: white;
   border: none;
   padding: 0.5rem 1rem;
   cursor: pointer;
   font-family: inherit;
+  border-radius: 5px;
 }
-
 button:hover {
-  background-color: #005f8d; /* slightly darker on hover */
+  background-color: #005f8d;
 }
 
 /* ===========================
